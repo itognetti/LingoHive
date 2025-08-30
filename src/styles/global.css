@@ -81,3 +81,118 @@ a, button, input, label, [data-interactive] {
   transform-origin: bottom left;
 }
 
+/* Variables: si ya tenés en :root, no dupliques */
+:root {
+  --yellow: #F4C430;
+  --black: #111111;
+  --radius-lg: 22px;
+  --shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+/* Scope de la página challenge */
+.challenge {
+  background: var(--yellow);
+  color: var(--black);
+  min-height: 100dvh;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, sans-serif;
+}
+
+/* Layout */
+.challenge.wrap {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 18px 18px 36px;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr;
+  gap: 18px;
+}
+
+.challenge .topbar {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+}
+
+.challenge .icon-btn {
+  width: 36px; height: 36px; border-radius: 999px;
+  border: 0; background: transparent; font-size: 20px; cursor: pointer;
+}
+
+.challenge .brand { text-align: center; font-weight: 800; letter-spacing: .2px; }
+
+.challenge .pill {
+  justify-self: end;
+  background: var(--black);
+  color: var(--yellow);
+  width: 36px; height: 36px; border-radius: 999px;
+  display: grid; place-items: center; font-weight: 700;
+  box-shadow: var(--shadow);
+}
+
+/* Progreso */
+.challenge .progress {
+  width: 100%;
+  height: 10px;
+  background: rgba(0,0,0,.2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.challenge .progress .bar {
+  height: 100%;
+  width: 0%;
+  background: var(--black);
+  transition: width .25s ease;
+}
+
+/* Tarjeta pregunta */
+.challenge .card {
+  background: var(--black);
+  color: var(--yellow);
+  border-radius: var(--radius-lg);
+  padding: 20px 18px;
+  box-shadow: var(--shadow);
+  display: grid; place-items: center;
+  min-height: 140px;
+  text-align: center;
+}
+.challenge .question {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 0;
+}
+.challenge .section {
+  color: rgba(255,255,255,.7);
+  margin-top: 8px;
+  font-weight: 600;
+  letter-spacing: .2px;
+}
+
+/* Grid de opciones */
+.challenge .grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+/* Botones de opción: GLOBAL a propósito para que también apliquen a elementos creados con JS */
+.challenge .option {
+  background: var(--black);
+  color: var(--yellow);
+  border: 0;
+  padding: 18px 12px;
+  border-radius: 18px;
+  font-weight: 800;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform .06s ease, opacity .2s ease;
+  text-align: center;
+}
+.challenge .option:active { transform: translateY(1px); }
+.challenge .option.right { outline: 3px solid #1fbf75; }
+.challenge .option.wrong { outline: 3px solid #e23d3d; }
+@media (hover:hover) {
+  .challenge .option:hover { opacity: .9; }
+}

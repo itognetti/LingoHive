@@ -1,0 +1,606 @@
+{
+  "name": "lingohive_popup",
+  "total": 50,
+  "questions": [
+    {
+      "id": 1,
+      "question": "Choose the correct sentence.",
+      "options": {
+        "a": "My vacation is next month.",
+        "b": "My holiday is next month.",
+        "c": "My vacations is next month.",
+        "d": "My holidays is next month."
+      },
+      "answer": "a",
+      "section": "Misused & Abused Words"
+    },
+    {
+      "id": 2,
+      "question": "They __ $60,000 pesos from me.",
+      "options": {
+        "a": "Loan",
+        "b": "Loaned",
+        "c": "Borrow",
+        "d": "Borrowed"
+      },
+      "answer": "d",
+      "section": "Misused & Abused Words"
+    },
+    {
+      "id": 3,
+      "question": "I __ $60,000 from my aunt.",
+      "options": {
+        "a": "Loan",
+        "b": "Loaned",
+        "c": "Borrow",
+        "d": "Borrowed"
+      },
+      "answer": "d",
+      "section": "Misused & Abused Words"
+    },
+    {
+      "id": 4,
+      "question": "I enjoy __ creative commercials.",
+      "options": {
+        "a": "Seeing",
+        "b": "Looking",
+        "c": "Watching",
+        "d": "Looked"
+      },
+      "answer": "c",
+      "section": "Misused & Abused Words"
+    },
+    {
+      "id": 5,
+      "question": "We took a __ to Beijing last year.",
+      "options": {
+        "a": "travel",
+        "b": "trip",
+        "c": "traveled",
+        "d": "traveling"
+      },
+      "answer": "b",
+      "section": "Misused & Abused Words"
+    },
+    {
+      "id": 6,
+      "question": "Choose the more natural sentence in American English.",
+      "options": {
+        "a": "Wilcox is famous by its delicious apples.",
+        "b": "Wilcox is well-known for its delicious apples.",
+        "c": "Wilcox is famous of its delicious apples.",
+        "d": "Wilcox is well-known about its delicious apples."
+      },
+      "answer": "b",
+      "section": "Misused & Abused Words"
+    },
+    {
+      "id": 7,
+      "question": "The professor gave her __ to miss class.",
+      "options": {
+        "a": "a permission",
+        "b": "permission",
+        "c": "the permission",
+        "d": "permissions"
+      },
+      "answer": "b",
+      "section": "Misused & Abused Words"
+    },
+    {
+      "id": 8,
+      "question": "I have many fond __ of my childhood.",
+      "options": {
+        "a": "remembrances",
+        "b": "memories",
+        "c": "memorizes",
+        "d": "rememberings"
+      },
+      "answer": "b",
+      "section": "Misused & Abused Words"
+    },
+    {
+      "id": 9,
+      "question": "My girlfriend and I often go __ shopping on weekends.",
+      "options": {
+        "a": "window",
+        "b": "eye",
+        "c": "eyes",
+        "d": "door"
+      },
+      "answer": "a",
+      "section": "Misused & Abused Words"
+    },
+    {
+      "id": 10,
+      "question": "Traffic accidents are very __ in big cities.",
+      "options": {
+        "a": "popular",
+        "b": "liked",
+        "c": "common",
+        "d": "fashionable"
+      },
+      "answer": "c",
+      "section": "Misused & Abused Words"
+    },
+    {
+      "id": 11,
+      "question": "Our products will be available __ the market next week.",
+      "options": {
+        "a": "at",
+        "b": "in",
+        "c": "on",
+        "d": "by"
+      },
+      "answer": "c",
+      "section": "Prepositions"
+    },
+    {
+      "id": 12,
+      "question": "I will meet you __ the entrance of the business fair.",
+      "options": {
+        "a": "at",
+        "b": "in",
+        "c": "on",
+        "d": "inside"
+      },
+      "answer": "a",
+      "section": "Prepositions"
+    },
+    {
+      "id": 13,
+      "question": "We posted the announcement __ social media yesterday.",
+      "options": {
+        "a": "at",
+        "b": "in",
+        "c": "on",
+        "d": "over"
+      },
+      "answer": "c",
+      "section": "Prepositions"
+    },
+    {
+      "id": 14,
+      "question": "The invoice will be ready __ Monday morning.",
+      "options": {
+        "a": "at",
+        "b": "in",
+        "c": "on",
+        "d": "by"
+      },
+      "answer": "d",
+      "section": "Prepositions"
+    },
+    {
+      "id": 15,
+      "question": "She was born __ 2002 and started her own bakery in 2022.",
+      "options": {
+        "a": "at",
+        "b": "in",
+        "c": "on",
+        "d": "by"
+      },
+      "answer": "b",
+      "section": "Prepositions"
+    },
+    {
+      "id": 16,
+      "question": "Please send me the details __ email so I can confirm the order.",
+      "options": {
+        "a": "at",
+        "b": "in",
+        "c": "on",
+        "d": "by"
+      },
+      "answer": "d",
+      "section": "Prepositions"
+    },
+    {
+      "id": 17,
+      "question": "Our meeting will start __ 10 minutes.",
+      "options": {
+        "a": "at",
+        "b": "in",
+        "c": "on",
+        "d": "by"
+      },
+      "answer": "b",
+      "section": "Prepositions"
+    },
+    {
+      "id": 18,
+      "question": "I started __ online store to sell my handmade candles.",
+      "options": {
+        "a": "a",
+        "b": "an",
+        "c": "the",
+        "d": "(none)"
+      },
+      "answer": "b",
+      "section": "Articles"
+    },
+    {
+      "id": 19,
+      "question": "He opened __ clothing brand last year.",
+      "options": {
+        "a": "a",
+        "b": "an",
+        "c": "the",
+        "d": "(none)"
+      },
+      "answer": "a",
+      "section": "Articles"
+    },
+    {
+      "id": 20,
+      "question": "She gave them __ important business advice.",
+      "options": {
+        "a": "a",
+        "b": "an",
+        "c": "the",
+        "d": "(none)"
+      },
+      "answer": "b",
+      "section": "Articles"
+    },
+    {
+      "id": 21,
+      "question": "__ ice cream is better than cake for summer events.",
+      "options": {
+        "a": "A",
+        "b": "An",
+        "c": "The",
+        "d": "(none)"
+      },
+      "answer": "d",
+      "section": "Articles"
+    },
+    {
+      "id": 22,
+      "question": "We visited __ United States last year.",
+      "options": {
+        "a": "a",
+        "b": "an",
+        "c": "the",
+        "d": "(none)"
+      },
+      "answer": "c",
+      "section": "Articles"
+    },
+    {
+      "id": 23,
+      "question": "She is __ engineer at a startup.",
+      "options": {
+        "a": "a",
+        "b": "an",
+        "c": "the",
+        "d": "(none)"
+      },
+      "answer": "b",
+      "section": "Articles"
+    },
+    {
+      "id": 24,
+      "question": "Please close __ window; it's getting cold.",
+      "options": {
+        "a": "a",
+        "b": "an",
+        "c": "the",
+        "d": "(none)"
+      },
+      "answer": "c",
+      "section": "Articles"
+    },
+    {
+      "id": 25,
+      "question": "I bought __ desk today.",
+      "options": {
+        "a": "a",
+        "b": "an",
+        "c": "the",
+        "d": "(none)"
+      },
+      "answer": "a",
+      "section": "Articles"
+    },
+    {
+      "id": 26,
+      "question": "I’m really tired; I think I’ll __ down for a while.",
+      "options": {
+        "a": "lay",
+        "b": "lie",
+        "c": "laid",
+        "d": "laying"
+      },
+      "answer": "b",
+      "section": "Common Confusions"
+    },
+    {
+      "id": 27,
+      "question": "The book is __ on the table.",
+      "options": {
+        "a": "lying",
+        "b": "laying",
+        "c": "lied",
+        "d": "lay"
+      },
+      "answer": "a",
+      "section": "Common Confusions"
+    },
+    {
+      "id": 28,
+      "question": "I __ at 6 a.m. every day.",
+      "options": {
+        "a": "raise",
+        "b": "rise",
+        "c": "raised",
+        "d": "rising"
+      },
+      "answer": "b",
+      "section": "Common Confusions"
+    },
+    {
+      "id": 29,
+      "question": "They __ the flag at dawn.",
+      "options": {
+        "a": "raise",
+        "b": "rose",
+        "c": "raise up",
+        "d": "risen"
+      },
+      "answer": "a",
+      "section": "Common Confusions"
+    },
+    {
+      "id": 30,
+      "question": "Did you __ the accident yesterday?",
+      "options": {
+        "a": "see",
+        "b": "look at",
+        "c": "watch",
+        "d": "seeing"
+      },
+      "answer": "a",
+      "section": "Common Confusions"
+    },
+    {
+      "id": 31,
+      "question": "I agree __ you; it’s time to leave.",
+      "options": {
+        "a": "with",
+        "b": "to",
+        "c": "for",
+        "d": "by"
+      },
+      "answer": "a",
+      "section": "Common Confusions"
+    },
+    {
+      "id": 32,
+      "question": "The CEO agreed __ our proposal.",
+      "options": {
+        "a": "to",
+        "b": "with",
+        "c": "for",
+        "d": "at"
+      },
+      "answer": "a",
+      "section": "Common Confusions"
+    },
+    {
+      "id": 33,
+      "question": "That was a very __ presentation.",
+      "options": {
+        "a": "impressing",
+        "b": "impressed",
+        "c": "impressive",
+        "d": "impress"
+      },
+      "answer": "c",
+      "section": "Common Confusions"
+    },
+    {
+      "id": 34,
+      "question": "I was very __ by the presentation.",
+      "options": {
+        "a": "impressed",
+        "b": "impressive",
+        "c": "impress",
+        "d": "impressing"
+      },
+      "answer": "a",
+      "section": "Common Confusions"
+    },
+    {
+      "id": 35,
+      "question": "Olga majored __ political science.",
+      "options": {
+        "a": "in",
+        "b": "on",
+        "c": "at",
+        "d": "of"
+      },
+      "answer": "a",
+      "section": "Common Confusions"
+    },
+    {
+      "id": 36,
+      "question": "I took a __ to Madrid last summer.",
+      "options": {
+        "a": "travel",
+        "b": "trip",
+        "c": "traveled",
+        "d": "travels"
+      },
+      "answer": "b",
+      "section": "Common Confusions"
+    },
+    {
+      "id": 37,
+      "question": "He doesn’t __ English.",
+      "options": {
+        "a": "speak",
+        "b": "speaks",
+        "c": "speaking",
+        "d": "talks"
+      },
+      "answer": "a",
+      "section": "Common Confusions"
+    },
+    {
+      "id": 38,
+      "question": "I wasn’t hungry this morning, so I __ breakfast.",
+      "options": {
+        "a": "didn't have",
+        "b": "have not",
+        "c": "hadn't took",
+        "d": "don't have"
+      },
+      "answer": "a",
+      "section": "Common Confusions"
+    },
+    {
+      "id": 39,
+      "question": "Bill’s car is the same __ Fred’s car.",
+      "options": {
+        "a": "to",
+        "b": "as",
+        "c": "than",
+        "d": "with"
+      },
+      "answer": "b",
+      "section": "Common Confusions"
+    },
+    {
+      "id": 40,
+      "question": "Alice prepared __ the English test all night.",
+      "options": {
+        "a": "for",
+        "b": "on",
+        "c": "at",
+        "d": "the"
+      },
+      "answer": "a",
+      "section": "Common Confusions"
+    },
+    {
+      "id": 41,
+      "question": "Choose the correct question.",
+      "options": {
+        "a": "Do you study English?",
+        "b": "You study English?",
+        "c": "Do you studies English?",
+        "d": "Do study you English?"
+      },
+      "answer": "a",
+      "section": "Wrestling with Grammar"
+    },
+    {
+      "id": 42,
+      "question": "She studied very __ last night.",
+      "options": {
+        "a": "hard",
+        "b": "hardly",
+        "c": "harder",
+        "d": "hardest"
+      },
+      "answer": "a",
+      "section": "Wrestling with Grammar"
+    },
+    {
+      "id": 43,
+      "question": "He is not __ enough to play basketball.",
+      "options": {
+        "a": "tall",
+        "b": "tallly",
+        "c": "enough tall",
+        "d": "taller"
+      },
+      "answer": "a",
+      "section": "Wrestling with Grammar"
+    },
+    {
+      "id": 44,
+      "question": "We must finish the report __ noon.",
+      "options": {
+        "a": "by",
+        "b": "until",
+        "c": "till",
+        "d": "from"
+      },
+      "answer": "a",
+      "section": "Wrestling with Grammar"
+    },
+    {
+      "id": 45,
+      "question": "Women in many parts of the world do not __ have the same rights as men.",
+      "options": {
+        "a": "yet",
+        "b": "still already",
+        "c": "already",
+        "d": "anymore"
+      },
+      "answer": "a",
+      "section": "Wrestling with Grammar"
+    },
+    {
+      "id": 46,
+      "question": "Choose the correct sentence.",
+      "options": {
+        "a": "Even if it rains tomorrow, we will travel anyway.",
+        "b": "Even though it rains tomorrow, we will travel anyway.",
+        "c": "Although it will rain tomorrow, we travel anyway.",
+        "d": "If it will rain tomorrow, we travel anyway."
+      },
+      "answer": "a",
+      "section": "Wrestling with Grammar"
+    },
+    {
+      "id": 47,
+      "question": "Most __ like spicy food.",
+      "options": {
+        "a": "Koreans",
+        "b": "of Koreans",
+        "c": "the Koreans",
+        "d": "Almost Koreans"
+      },
+      "answer": "a",
+      "section": "Wrestling with Grammar"
+    },
+    {
+      "id": 48,
+      "question": "My house is __ Columbus Road.",
+      "options": {
+        "a": "on",
+        "b": "in",
+        "c": "at",
+        "d": "by"
+      },
+      "answer": "a",
+      "section": "Wrestling with Grammar"
+    },
+    {
+      "id": 49,
+      "question": "I live __ 4255 East 23rd Street.",
+      "options": {
+        "a": "at",
+        "b": "on",
+        "c": "in",
+        "d": "by"
+      },
+      "answer": "a",
+      "section": "Wrestling with Grammar"
+    },
+    {
+      "id": 50,
+      "question": "Hurry up and get __ the bus before it leaves!",
+      "options": {
+        "a": "on",
+        "b": "in",
+        "c": "into",
+        "d": "onto"
+      },
+      "answer": "a",
+      "section": "Wrestling with Grammar"
+    }
+  ]
+}

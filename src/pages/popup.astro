@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HeroPopup from '../components/HeroPopup.astro';
+import CustomCursor from '../components/CustomCursor.jsx';
+import '../styles/global.css'; 
+---
+
+<Layout title="LingoHive - PopUp">
+  <HeroPopup id="popup_home" class="sticky top-0 z-0" />
+  <main class="relative z-10">
+  </main>
+
+  <CustomCursor client:load />
+</Layout>

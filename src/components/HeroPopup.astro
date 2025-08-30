@@ -1,0 +1,41 @@
+---
+import Starfield from './Starfield.jsx';
+import LogoBee from './LogoBee.jsx';
+import ButtonPlay from './ButtonPlay.astro';
+import ButtonRanking from './ButtonRanking.astro';
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<section id="popup_home" 
+  class:list={[
+    "relative w-full h-[100dvh] overflow-hidden bg-black",
+    className
+  ]} data-section-theme="dark">
+
+  <Starfield client:load />
+
+  <main class="relative z-10 flex flex-col items-center justify-center w-full h-full p-4 text-center text-white">
+    <div class="flex flex-col sm:flex-row items-center justify-center mb-4">
+      <h1 class="text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter text-white" data-bright>
+        LingoHive
+      </h1>
+      <LogoBee client:visible
+        className="w-[120px] h-[120px] sm:w-[80px] sm:h-[80px] md:w-[120px] md:h-[120px] lg:w-[150px] lg:h-[150px]"
+      />
+    </div>
+    
+    <ButtonPlay 
+      className="mt-10 mb-3"
+      text="Jugar"
+      variant="hero"
+    />
+
+    <ButtonRanking 
+      className="mt-10 mb-3"
+      text="Ranking"
+      variant="hero"
+    />
+
+  </main>
+</section>

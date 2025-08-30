@@ -1,0 +1,92 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import '../../styles/global.css'; 
+---
+
+<Layout title="LingoHive — Challenge">
+  <main class="challenge wrap">
+    <header class="topbar">
+      <button class="icon-btn" type="button" aria-label="Cerrar" onclick="history.back()">✕</button>
+      <div class="brand">LingoHive 🐝</div>
+      <div class="pill" id="q-num">1</div>
+    </header>
+
+    <div class="progress">
+      <div class="bar" id="bar"></div>
+    </div>
+
+    <section class="card">
+      <p class="question" id="question">Loading…</p>
+      <small class="section" id="section"></small>
+    </section>
+
+    <section class="grid" id="options">
+      <button class="option" data-key="a" id="opt-a"></button>
+      <button class="option" data-key="b" id="opt-b"></button>
+      <button class="option" data-key="c" id="opt-c"></button>
+      <button class="option" data-key="d" id="opt-d"></button>
+    </section>
+  </main>
+
+  <script is:inline>
+    (async () => {
+      const res = await fetch('/json/lingohive_popup.json', { cache: 'no-store' });
+      if (!res.ok) {
+        console.error('Error HTTP', res.status);
+        document.getElementById('question').textContent = 'No se pudieron cargar las preguntas.';
+        return;
+      }
+      const quiz = await res.json();
+      const Q = Array.isArray(quiz.questions) ? quiz.questions : [];
+      const ORDER = ['a','b','c','d'];
+
+      let i = 0;
+      const qNumEl = document.getElementById('q-num');
+      // const sectionEl = document.getElementById('section');
+      const questionEl = document.getElementById('question');
+      const optionsEl = document.getElementById('options');
+      const barEl = document.getElementById('bar');
+
+      function render() {
+        if (!Q.length) {
+          questionEl.textContent = 'No hay preguntas disponibles.';
+          optionsEl.innerHTML = '';
+          return;
+        }
+        const q = Q[i];
+        qNumEl.textContent = `${i + 1}`;
+        // qNumEl.textContent = `${i + 1} / ${Q.length}`;
+        // sectionEl.textContent = q.section || '';
+        questionEl.textContent = q.question;
+
+        if (barEl) barEl.style.width = ((i / Q.length) * 100) + '%';
+
+        optionsEl.innerHTML = '';
+        ORDER.forEach((key) => {
+          const btn = document.createElement('button');
+          btn.className = 'option';
+          btn.textContent = q.options[key];
+          btn.dataset.key = key;
+          btn.addEventListener('click', handlePick, { once: true });
+          optionsEl.appendChild(btn);
+        });
+      }
+
+      function handlePick() {
+        i++;
+        if (i < Q.length) {
+          render();
+        } else {
+          qNumEl.textContent = `${Q.length}`;
+          // qNumEl.textContent = `${Q.length} / ${Q.length}`;
+          // sectionEl.textContent = '';
+          questionEl.textContent = '¡Challenge completado!';
+          optionsEl.innerHTML = '';
+          if (barEl) barEl.style.width = '100%';
+        }
+      }
+
+      render();
+    })();
+  </script>
+</Layout>
