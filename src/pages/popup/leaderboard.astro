@@ -1,0 +1,39 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CustomCursor from '../../components/CustomCursor.jsx';
+import '../../styles/global.css'; 
+---
+
+<Layout title="Lingohive - Leaderboard">
+  <main class="challenge wrap">
+    <header class="topbar">
+      <button class="icon-btn" type="button" aria-label="Cerrar" onclick="history.back()">✕</button>
+      <div class="brand">LingoHive 🐝</div>
+    </header>
+    
+  </main>
+
+  <CustomCursor client:load />
+  <script is:inline>
+    (async () => {
+      const host = document.getElementById('board');
+      try {
+        const res = await fetch('/api/leaderboard', { cache: 'no-store' });
+        const data = await res.json();
+        if (!data.ok) throw new Error('API error');
+        const ul = document.createElement('ol');
+        ul.style.paddingLeft = '20px';
+        for (const r of data.rows) {
+          const li = document.createElement('li');
+          li.textContent = `${r.name ? r.name+' — ' : ''}${r.emailMasked} — ${r.score} pts`;
+          ul.appendChild(li);
+        }
+        host.innerHTML = '';
+        host.appendChild(ul);
+      } catch (e) {
+        console.error(e);
+        host.textContent = 'Error cargando leaderboard.';
+      }
+    })();
+  </script>
+</Layout>

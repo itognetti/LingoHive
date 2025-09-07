@@ -1,6 +1,6 @@
 ---
 const { 
-  text = "Ranking", 
+  text = "Leaderboard", 
   variant = "hero", 
   className = "" 
 } = Astro.props;
@@ -16,8 +16,8 @@ if (variant === "hero") {
   classes += " block bg-[#f7d54a] text-neutral-900 font-semibold py-2 rounded-full w-full text-center transition-colors duration-300";
 }
 classes += ` ${className}`;
-const href = "https://lingohive.fun/popup/ranking";
+const href = "/popup/leaderboard";
 ---
-<a href={href} class={classes} target="_blank" rel="noopener noreferrer">
+<a href={href} class={classes} rel="noopener noreferrer">
   <span>{text}</span>
 </a>

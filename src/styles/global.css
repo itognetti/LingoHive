@@ -196,3 +196,38 @@ a, button, input, label, [data-interactive] {
 @media (hover:hover) {
   .challenge .option:hover { opacity: .9; }
 }
+
+.challenge-modal-overlay{
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.5);
+  display: grid; place-items: center;
+  z-index: 9999;
+}
+.challenge-modal{
+  width: min(92vw, 420px);
+  background: #111; color: #F4C430;
+  border-radius: 18px; padding: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.4);
+  position: relative;
+}
+.modal-close{
+  position: absolute; top: 10px; right: 10px;
+  background: transparent; border: 0; color: #F4C430;
+  font-size: 20px; cursor: pointer;
+}
+.modal-title{ font-weight: 800; font-size: 22px; margin: 0 0 6px; }
+.modal-sub{ color: rgba(255,255,255,.75); margin: 0 0 12px; }
+.modal-form{ display: grid; gap: 12px; }
+.modal-label{ display: grid; gap: 6px; font-weight: 700; color: #F4C430; }
+.modal-input{
+  border-radius: 12px; border: 2px solid #F4C430;
+  padding: 10px 12px; font-weight: 600; color: #111;
+  color: #F4C430;
+}
+.modal-error{ color: #ff6b6b; font-weight: 700; }
+.modal-submit{
+  margin-top: 6px; width: 100%;
+  background: #F4C430; color: #111; font-weight: 800;
+  border: 2px solid #F4C430; border-radius: 999px; padding: 12px;
+  cursor: pointer;
+}

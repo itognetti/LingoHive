@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import CustomCursor from '../../components/CustomCursor.jsx';
 import '../../styles/global.css'; 
 ---
 
@@ -26,26 +27,122 @@ import '../../styles/global.css';
       <button class="option" data-key="c" id="opt-c"></button>
       <button class="option" data-key="d" id="opt-d"></button>
     </section>
+
+    <div id="reg-overlay" class="challenge-modal-overlay" hidden>
+      <div class="challenge-modal">
+        <button type="button" class="modal-close" id="reg-close" aria-label="Cerrar">✕</button>
+        <h3 class="modal-title">¡Antes de jugar!</h3>
+        <p class="modal-sub">Dejanos tu nombre y email para aparecer en el leaderboard.</p>
+
+        <form id="reg-form" class="modal-form">
+          <label class="modal-label">
+            Nombre
+            <input id="reg-name" name="name" type="text" class="modal-input" placeholder="Tu nombre" required />
+          </label>
+
+          <label class="modal-label">
+            Email
+            <input id="reg-email" name="email" type="email" class="modal-input" placeholder="tu@email.com" required />
+          </label>
+
+          <p class="modal-error" id="reg-error" hidden></p>
+
+          <button id="reg-submit" type="submit" class="modal-submit">Empezar</button>
+        </form>
+      </div>
+    </div>
+
+
   </main>
 
+  <CustomCursor client:load />
   <script is:inline>
     (async () => {
+      const overlay = document.getElementById('reg-overlay');
+      const form    = document.getElementById('reg-form');
+      const btnX    = document.getElementById('reg-close');
+      const nameEl  = document.getElementById('reg-name');
+      const emailEl = document.getElementById('reg-email');
+      const errEl   = document.getElementById('reg-error');
+      const submitEl= document.getElementById('reg-submit');
+
+      function showModal() {
+        overlay.hidden = false;
+        nameEl.focus();
+      }
+      function hideModal() {
+        overlay.hidden = true;
+      }
+
+      const savedName  = localStorage.getItem('lh_name')  || '';
+      const savedEmail = localStorage.getItem('lh_email') || '';
+      if (!savedName || !/\S+@\S+\.\S+/.test(savedEmail)) {
+        showModal();
+      } else {
+        nameEl.value = savedName;
+        emailEl.value = savedEmail;
+      }
+
+      btnX.addEventListener('click', () => { window.location.href = '/popup'; });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errEl.hidden = true;
+
+        const name  = nameEl.value.trim();
+        const email = emailEl.value.trim().toLowerCase();
+
+        if (name.length < 2) {
+          errEl.textContent = 'Ingresá un nombre válido.';
+          errEl.hidden = false;
+          return;
+        }
+        if (!/\S+@\S+\.\S+/.test(email)) {
+          errEl.textContent = 'Ingresá un email válido.';
+          errEl.hidden = false;
+          return;
+        }
+
+        submitEl.disabled = true; submitEl.textContent = 'Guardando…';
+        try {
+          localStorage.setItem('lh_name', name);
+          localStorage.setItem('lh_email', email);
+
+          const res = await fetch('/api/register-user', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email }),
+          });
+          const data = await res.json();
+          if (!data.ok) throw new Error(data.error || 'Error registrando');
+
+          hideModal();
+        } catch (err) {
+          console.error(err);
+          errEl.textContent = 'No pudimos registrar tus datos. Intentá de nuevo.';
+          errEl.hidden = false;
+        } finally {
+          submitEl.disabled = false; submitEl.textContent = 'Empezar';
+        }
+      });
       const res = await fetch('/json/lingohive_popup.json', { cache: 'no-store' });
       if (!res.ok) {
         console.error('Error HTTP', res.status);
         document.getElementById('question').textContent = 'No se pudieron cargar las preguntas.';
         return;
       }
+
       const quiz = await res.json();
       const Q = Array.isArray(quiz.questions) ? quiz.questions : [];
       const ORDER = ['a','b','c','d'];
 
       let i = 0;
-      const qNumEl = document.getElementById('q-num');
-      // const sectionEl = document.getElementById('section');
+      let correct = 0;
+
+      const qNumEl     = document.getElementById('q-num');
       const questionEl = document.getElementById('question');
-      const optionsEl = document.getElementById('options');
-      const barEl = document.getElementById('bar');
+      const optionsEl  = document.getElementById('options');
+      const barEl      = document.getElementById('bar');
 
       function render() {
         if (!Q.length) {
@@ -54,9 +151,7 @@ import '../../styles/global.css';
           return;
         }
         const q = Q[i];
-        qNumEl.textContent = `${i + 1}`;
-        // qNumEl.textContent = `${i + 1} / ${Q.length}`;
-        // sectionEl.textContent = q.section || '';
+        qNumEl.textContent = String(i + 1);
         questionEl.textContent = q.question;
 
         if (barEl) barEl.style.width = ((i / Q.length) * 100) + '%';
@@ -66,23 +161,35 @@ import '../../styles/global.css';
           const btn = document.createElement('button');
           btn.className = 'option';
           btn.textContent = q.options[key];
-          btn.dataset.key = key;
-          btn.addEventListener('click', handlePick, { once: true });
+          btn.addEventListener('click', () => handlePick(key), { once: true });
           optionsEl.appendChild(btn);
         });
       }
 
-      function handlePick() {
+      function handlePick(key) {
+        const q = Q[i];
+        if (key === q.answer) correct++;
         i++;
         if (i < Q.length) {
           render();
         } else {
-          qNumEl.textContent = `${Q.length}`;
-          // qNumEl.textContent = `${Q.length} / ${Q.length}`;
-          // sectionEl.textContent = '';
-          questionEl.textContent = '¡Challenge completado!';
-          optionsEl.innerHTML = '';
-          if (barEl) barEl.style.width = '100%';
+          finish(correct);
+        }
+      }
+
+      async function finish(score) {
+        try {
+          const email = localStorage.getItem('lh_email') || '';
+          const name  = localStorage.getItem('lh_name')  || null;
+          await fetch('/api/submit-score', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, name, score }),
+          });
+        } catch (e) {
+          console.error(e);
+        } finally {
+          window.location.href = '/popup/leaderboard';
         }
       }
 

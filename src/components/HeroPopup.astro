@@ -2,7 +2,7 @@
 import Starfield from './Starfield.jsx';
 import LogoBee from './LogoBee.jsx';
 import ButtonPlay from './ButtonPlay.astro';
-import ButtonRanking from './ButtonRanking.astro';
+import ButtonLeaderboard from './ButtonLeaderboard.astro';
 
 const { class: className, ...rest } = Astro.props;
 ---
@@ -31,9 +31,9 @@ const { class: className, ...rest } = Astro.props;
       variant="hero"
     />
 
-    <ButtonRanking 
+    <ButtonLeaderboard 
       className="mt-10 mb-3"
-      text="Ranking"
+      text="Leaderboard"
       variant="hero"
     />
 
